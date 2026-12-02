@@ -43,7 +43,7 @@ namespace FleetOps.Order.Infrastructure.Repositories
         (
             SELECT TOP (@BatchSize) *
             FROM dbo.OutboxMessages WITH
-                (UPDLOCK, READPAST, ROWLOCK, READCOMMITTEDLOCK)
+                (UPDLOCK, READPAST, ROWLOCK)
             WHERE
                 (
                     Status = @Pending

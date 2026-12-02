@@ -1,6 +1,8 @@
 ﻿using FleetOps.Order.Application.Abstractions;
+using FleetOps.Order.Application.Abstractions.IntegrationEvents;
 using FleetOps.Order.Infrastructure.ExternalServices;
 using FleetOps.Order.Infrastructure.Messaging;
+using FleetOps.Order.Infrastructure.Outbox;
 using FleetOps.Order.Infrastructure.Persistence;
 using FleetOps.Order.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -31,6 +33,9 @@ public static class DependencyInjection
          configuration.GetSection("RabbitMQ"));
 
         services.AddRabbitMq();
+        services.AddHostedService<OutboxProcessor>();
+        services.AddSingleton<IIntegrationEventPublisher, RabbitMqIntegrationEventPublisher>();
+
         services.AddHttpClient<IDriverReservationService, DriverReservationService>(
             (serviceProvider, client) =>
             {

@@ -42,6 +42,7 @@ namespace FleetOps.Order.Application.Sagas.AssignDriver
 
             var reservation = await _driverReservationService.ReserveDriverAsync(
               driverId,
+              order.Id,
               cancellationToken);
 
             if (!reservation.Exists)
@@ -69,7 +70,10 @@ namespace FleetOps.Order.Application.Sagas.AssignDriver
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 
 
-            var result = order.AssignDriver(driverId);
+            //var result = order.AssignDriver(driverId);
+            Result result = OrderErrors.DriverNotEligible(
+    driverId,
+    "Local test: force compensation after driver reservation.");
 
             if (result.IsFailure)
             {
@@ -82,7 +86,7 @@ namespace FleetOps.Order.Application.Sagas.AssignDriver
                 var integrationEvent = new ReleaseDriverRequested(
                     saga.Id,
                     order.Id,
-                    driverId);
+                    driverId); 
 
                 var content = JsonSerializer.Serialize(integrationEvent);
 

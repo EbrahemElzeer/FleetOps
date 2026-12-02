@@ -1,5 +1,6 @@
 ﻿using FleetOps.Driver.Application.Abstractions;
 using FleetOps.Driver.Infrastructure.Messaging;
+using FleetOps.Driver.Infrastructure.Messaging.Consumers;
 using FleetOps.Driver.Infrastructure.Persistence;
 using FleetOps.Driver.Infrastructure.Persistence.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -21,7 +22,7 @@ namespace FleetOps.Driver.Infrastructure
             services.AddScoped<IDriverRepository, DriverRepository>();
             services.AddScoped<IUnitOfWork, UnitOfWork>();
             services.AddScoped<IInboxRepository, InboxRepository>();
-
+            services.AddHostedService<ReleaseDriverRequestedConsumer>();
             services.Configure<RabbitMqOptions>(
                configuration.GetSection("RabbitMQ"));
 

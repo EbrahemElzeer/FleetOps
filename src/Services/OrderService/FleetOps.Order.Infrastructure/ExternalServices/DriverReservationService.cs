@@ -1,5 +1,7 @@
-﻿using System.Net;
-using FleetOps.Order.Application.Abstractions;
+﻿using FleetOps.Order.Application.Abstractions;
+using FleetOps.Order.Domain.Orders;
+using System.Net;
+using System.Net.Http.Json;
 
 namespace FleetOps.Order.Infrastructure.ExternalServices;
 
@@ -14,11 +16,12 @@ public sealed class DriverReservationService : IDriverReservationService
 
     public async Task<DriverReservationResult> ReserveDriverAsync(
         Guid driverId,
+        Guid orderId,
         CancellationToken cancellationToken = default)
     {
-        var response = await _httpClient.PutAsync(
+      using  var response = await _httpClient.PutAsJsonAsync(
             $"/api/drivers/{driverId}/reserve",
-            content: null,
+             new { orderId },
             cancellationToken);
 
         if (response.StatusCode == HttpStatusCode.NotFound)

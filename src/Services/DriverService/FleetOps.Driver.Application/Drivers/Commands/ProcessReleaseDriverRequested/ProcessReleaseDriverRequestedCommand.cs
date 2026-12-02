@@ -8,8 +8,7 @@ using System.Threading.Tasks;
 
 namespace FleetOps.Driver.Application.Drivers.Commands.ProcessReleaseDriverRequested
 {
-    public sealed record ProcessReleaseDriverRequestedCommand(Guid DriverId, Guid OrderId, Guid MessageId) : IRequest<Result>
-    {
-    }
+    public sealed record ProcessReleaseDriverRequestedCommand(Guid DriverId, Guid OrderId, Guid MessageId) : IRequest<Result>;
+    
 
 }
