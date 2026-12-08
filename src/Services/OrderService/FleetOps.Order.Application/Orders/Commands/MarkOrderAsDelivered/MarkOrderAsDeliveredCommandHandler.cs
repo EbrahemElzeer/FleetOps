@@ -40,7 +40,7 @@ namespace FleetOps.Order.Application.Orders.Commands.MarkOrderAsDelivered
             var outbox = new OutboxMessage(
                 nameof(ReleaseDriverRequested),
                 JsonSerializer.Serialize(releaseDriver),
-                DateTime.Now);
+                DateTime.UtcNow);
 
             await _outboxRepository.AddAsync(outbox, cancellationToken);
             await _unitOfWork.SaveChangesAsync(cancellationToken);

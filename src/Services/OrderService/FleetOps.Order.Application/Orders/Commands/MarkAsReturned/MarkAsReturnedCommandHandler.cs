@@ -1,13 +1,16 @@
 ﻿using FleetOps.Order.Application.Abstractions;
 using FleetOps.Order.Application.Common;
+using FleetOps.Order.Application.IntegrationEvents.Drivers.FleetOps.Order.Application.IntegrationEvents.Drivers;
 using FleetOps.Order.Application.Orders.Commands.MarkDeliveryFailed;
 using FleetOps.Order.Domain.Common;
 using FleetOps.Order.Domain.Orders;
+using FleetOps.Order.Domain.Outbox;
 using MediatR;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
 
 namespace FleetOps.Order.Application.Orders.Commands.MarkAsReturned
@@ -16,10 +19,13 @@ namespace FleetOps.Order.Application.Orders.Commands.MarkAsReturned
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IOrderRepository _orderRepository;
-        public MarkAsReturnedCommandHandler(IUnitOfWork unitOfWork, IOrderRepository orderRepository)
+        private readonly IOutboxRepository _outboxRepository;
+
+        public MarkAsReturnedCommandHandler(IUnitOfWork unitOfWork, IOrderRepository orderRepository, IOutboxRepository outboxRepository)
         {
             _unitOfWork = unitOfWork;
             _orderRepository = orderRepository;
+            _outboxRepository  = outboxRepository;
         }
 
         public async Task<Result> Handle(MarkAsReturnedCommand request, CancellationToken cancellationToken)
@@ -31,6 +37,17 @@ namespace FleetOps.Order.Application.Orders.Commands.MarkAsReturned
 
             var result= order.MarkAsReturned(request.DriverId);
             if (result.IsFailure) return result;
+
+            var releaseDriver=new ReleaseDriverRequested(
+                SagaId:Guid.Empty,
+                OrderId:order.Id,
+                DriverId:request.DriverId);
+
+            var outbox = new OutboxMessage(
+                nameof(ReleaseDriverRequested),
+                JsonSerializer.Serialize(releaseDriver),
+                DateTime.UtcNow);
+           await _outboxRepository.AddAsync(outbox, cancellationToken);
 
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             return Result.Success;
