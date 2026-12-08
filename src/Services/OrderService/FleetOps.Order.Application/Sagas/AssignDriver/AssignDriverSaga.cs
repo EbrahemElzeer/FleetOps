@@ -45,6 +45,10 @@ namespace FleetOps.Order.Application.Sagas.AssignDriver
               order.Id,
               cancellationToken);
 
+            // TODO: Resume an existing assignment saga after a timeout or restart.
+            // If the reservation is unconfirmed, retry it safely for the same driver and order.
+            // If the saga is already DriverReserved, continue directly with order assignment.
+
             if (!reservation.Exists)
             {
                 saga.MarkFailed("Driver was not found.");
@@ -70,10 +74,10 @@ namespace FleetOps.Order.Application.Sagas.AssignDriver
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 
 
-            //var result = order.AssignDriver(driverId);
-            Result result = OrderErrors.DriverNotEligible(
-    driverId,
-    "Local test: force compensation after driver reservation.");
+            var result = order.AssignDriver(driverId);
+        //    Result result = OrderErrors.DriverNotEligible(driverId,"Local test: force compensation after driver reservation.");
+    
+    
 
             if (result.IsFailure)
             {
