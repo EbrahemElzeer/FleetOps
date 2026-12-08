@@ -35,6 +35,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FleetOps.Driver.Domain", "s
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FleetOps.Driver.Infrastructure", "src\Services\DriverService\FleetOps.Driver.Infrastructure\FleetOps.Driver.Infrastructure.csproj", "{ACC9D00D-88F4-4E09-8D42-03851D193230}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Gateway", "Gateway", "{AFD5AEA2-6D75-494E-AAB3-FAD570629C42}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FleetOps.Gateway", "src\Gateway\FleetOps.Gateway\FleetOps.Gateway.csproj", "{2452C2B7-6CC9-4674-8DD3-AF925457EF76}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -177,6 +181,18 @@ Global
 		{ACC9D00D-88F4-4E09-8D42-03851D193230}.Release|x64.Build.0 = Release|Any CPU
 		{ACC9D00D-88F4-4E09-8D42-03851D193230}.Release|x86.ActiveCfg = Release|Any CPU
 		{ACC9D00D-88F4-4E09-8D42-03851D193230}.Release|x86.Build.0 = Release|Any CPU
+		{2452C2B7-6CC9-4674-8DD3-AF925457EF76}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2452C2B7-6CC9-4674-8DD3-AF925457EF76}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2452C2B7-6CC9-4674-8DD3-AF925457EF76}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{2452C2B7-6CC9-4674-8DD3-AF925457EF76}.Debug|x64.Build.0 = Debug|Any CPU
+		{2452C2B7-6CC9-4674-8DD3-AF925457EF76}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{2452C2B7-6CC9-4674-8DD3-AF925457EF76}.Debug|x86.Build.0 = Debug|Any CPU
+		{2452C2B7-6CC9-4674-8DD3-AF925457EF76}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2452C2B7-6CC9-4674-8DD3-AF925457EF76}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2452C2B7-6CC9-4674-8DD3-AF925457EF76}.Release|x64.ActiveCfg = Release|Any CPU
+		{2452C2B7-6CC9-4674-8DD3-AF925457EF76}.Release|x64.Build.0 = Release|Any CPU
+		{2452C2B7-6CC9-4674-8DD3-AF925457EF76}.Release|x86.ActiveCfg = Release|Any CPU
+		{2452C2B7-6CC9-4674-8DD3-AF925457EF76}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -197,6 +213,8 @@ Global
 		{4BCD6FAD-C573-418D-9F96-59B7FC76E65D} = {B63A9034-003E-4F8C-B680-DA92ACF23F72}
 		{8FB72AA1-5D66-44CF-B61E-9CAEF2C09821} = {B63A9034-003E-4F8C-B680-DA92ACF23F72}
 		{ACC9D00D-88F4-4E09-8D42-03851D193230} = {B63A9034-003E-4F8C-B680-DA92ACF23F72}
+		{AFD5AEA2-6D75-494E-AAB3-FAD570629C42} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{2452C2B7-6CC9-4674-8DD3-AF925457EF76} = {AFD5AEA2-6D75-494E-AAB3-FAD570629C42}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {A457CD0A-964B-49BD-AA1E-BDC5F9841346}
