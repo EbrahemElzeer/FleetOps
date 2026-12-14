@@ -1,0 +1,31 @@
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <img src="assets/branding/fleetops-logo.svg" alt="FleetOps" />
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-group">
+      @for (item of menuItems; track item.id) {
+        <a class="nav-item" [routerLink]="item.route"  routerLinkActive="active" ariaCurrentWhenActive="page">
+          <svg [lucideIcon]="item.icon" [size]="20" [strokeWidth]="1.8"></svg>
+          <span>{{ item.label }}</span>
+        </a>
+      }
+    </div>
+
+    <div class="nav-group">
+      <span class="nav-title">Operations</span>
+
+      @for (item of operationItems; track item.id) {
+        <a class="nav-item">
+          <svg [lucideIcon]="item.icon" [size]="20" [strokeWidth]="1.8"></svg>
+          <span>{{ item.label }}</span>
+        </a>
+      }
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <span>Operations Manager</span>
+  </div>
+</aside>

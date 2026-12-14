@@ -1,1 +1,32 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  // Brand Colors
+  --color-primary: #6b8f3e;
+  --color-primary-hover: #8fae5a;
+  --color-primary-light: #b9c979;
+  --color-primary-soft: #d9e4b4;
+
+  // Layout Colors
+  --color-sidebar: #1f2429;
+  --color-background: #f5f6f7;
+  --color-surface: #ffffff;
+
+  // Text Colors
+  --color-text-primary: #1f2429;
+  --color-text-secondary: #6b7280;
+  --color-text-light: #f5f6f7;
+
+  // Border Colors
+  --color-border: #e5e7eb;
+}
+
+// Global Reset
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: 'Inter', sans-serif;
+}

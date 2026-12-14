@@ -1,0 +1,10 @@
+.main-layout {
+  display: flex;
+  min-height: 100dvh;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  background-color: var(--color-background);
+}
